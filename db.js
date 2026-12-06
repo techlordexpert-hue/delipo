@@ -136,6 +136,13 @@ export default async function handler(req, res) {
     }
     if (a === 'logout') { if (typeof b.tk === 'string') await R1(['DEL', 's:' + b.tk]); return send(200, { ok: true }); }
 
+    if (a === 'pub') { // public market data for visitors who have not signed in: no users, orders, chats or notifications
+      if (!(await limit(req, 'pub', 400))) return send(429, { error: 'Too many requests. Try again shortly.' });
+      const d = await R([['GET', 'ver'], ['HGETALL', 'stores'], ['HGETALL', 'products'], ['HGETALL', 'reviews'], ['GET', 'cfg']]);
+      const c = d[4] ? JSON.parse(d[4]) : {};
+      const st = Object.values(flat(d[1])).map(({ ref, ...r }) => r);
+      return send(200, { stores: st, products: Object.values(flat(d[2])), reviews: Object.values(flat(d[3])), notes: c.notes || [], set: c.set || null, banners: c.banners || [], top: c.top || null, v: d[0] || '0', users: [], orders: [], msgs: [], notifs: [] });
+    }
     const w = await who(b.tk);
     if (!w) return send(401, { error: 'Please log in again' });
 

@@ -28,3 +28,6 @@ The login screen's "Almost ready" check lists what is missing. In Vercel:
 
 ## Download the app
 Visitors see a popup (Install / Not now) and a permanent "Get the Delipo app" card on the home page plus a "Download the Delipo app" link on the login screen. It installs the site as an app (Android, iPhone, desktop). To also offer an Android APK file, upload it to your site and put its address in config.js as apkUrl:'/delipo.apk'.
+
+## Guest browsing
+Visitors land on the market, not on a sign-up screen. They can browse stores and products and fill a cart. The site asks them to create an account only when they check out, rent a store, message a shop, leave a review or open their account, then returns them to where they were. This uses a public "pub" action in db.js that shares only stores, products and reviews, never users, orders or chats.
