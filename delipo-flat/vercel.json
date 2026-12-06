@@ -1,0 +1,78 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "db.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "health.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "paystack-init.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "paystack-verify.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "sms.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "config.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "logo.png",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.paystack.co https://*.paystack.com https://*.paystack.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.paystack.com https://*.paystack.co; frame-src https://*.paystack.com https://*.paystack.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains"
+      },
+      "continue": true
+    },
+    {
+      "src": "/api/db",
+      "dest": "/db.js"
+    },
+    {
+      "src": "/api/health",
+      "dest": "/health.js"
+    },
+    {
+      "src": "/api/paystack-init",
+      "dest": "/paystack-init.js"
+    },
+    {
+      "src": "/api/paystack-verify",
+      "dest": "/paystack-verify.js"
+    },
+    {
+      "src": "/api/sms",
+      "dest": "/sms.js"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/",
+      "dest": "/index.html"
+    }
+  ]
+}
